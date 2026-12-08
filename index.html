@@ -1,73 +1,77 @@
 <!doctype html>
 <html lang="en" id="top">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf7ef">
-<meta name="description" content="Vanessa Mellaunerová’s personal portfolio. Design, development, and a soft spot for the scenic route.">
-<title>Vanessa Mellaunerová — The Scenic Route</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="Vanessa Mellaunerová’s personal portfolio. Design, development, and life in motion.">
+  <title>Vanessa Mellaunerová — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
-<header class="wrap site-header">
-  <a class="wordmark" href="#top" aria-label="Vanessa Mellaunerová, home">vanessa<span>.</span></a>
-  <nav aria-label="Main navigation">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a class="contact-link" href="#contact">Say hi <span aria-hidden="true">↗</span></a>
-  </nav>
-</header>
-<main id="main">
-  <section class="hero wrap" aria-labelledby="intro">
-    <div class="intro">
-      <p class="label"><span class="star" aria-hidden="true">✷</span> DESIGNER &amp; DEVELOPER</p>
-      <h1 id="intro">Vanessa<br><em>Mellaunerová</em></h1>
-      <p class="intro-copy">I design and build for the web, with a soft spot for the unexpected.</p>
-      <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-    </div>
-    <figure class="hero-photo">
-      <img src="assets/scenic-route.webp" alt="Windblown passenger in a vintage convertible along a sunlit coast" fetchpriority="high">
-      <figcaption>Taking the scenic route ✷</figcaption>
-    </figure>
-  </section>
-  <section class="work wrap" id="work" aria-labelledby="work-title">
-    <div class="section-head"><h2 id="work-title">Selected <em>work.</em></h2></div>
-    <div class="projects">
-      <article class="project project-forma">
-        <h3>Forma</h3>
-        <p>Brand &amp; website concept</p>
-        <button class="project-link" data-project="forma" aria-label="Read about the Forma project">↗</button>
-      </article>
-      <article class="project project-still">
-        <h3>Still</h3>
-        <p>Meditation app concept</p>
-        <button class="project-link" data-project="still" aria-label="Read about the Still project">↗</button>
-      </article>
-    </div>
-  </section>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead page">
+    <a class="wordmark" href="#top" aria-label="Vanessa Mellaunerová, home">vanessa<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a class="pill" href="#contact">Say hi <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-  <div class="wrap">
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div><p class="label">BEHIND THE SCREEN</p><h2 id="about-title">A little <em>about me.</em></h2></div>
-      <div><p class="about-copy">I’m a curious maker who cares about the details. I blend clear thinking, thoughtful design, and a little bit of code to build things people love to use.</p>
-      <ul class="skills" aria-label="Skills"><li>UI/UX design</li><li>Brand identity</li><li>Web development</li><li>Creative thinking</li></ul></div>
+  <main id="main">
+    <section class="hero page" aria-labelledby="name">
+      <div class="hero-heading">
+        <p class="label">DESIGN &amp; DEVELOPMENT</p>
+        <h1 id="name">Vanessa<br><span>Mellaunerová</span></h1>
+      </div>
+      <figure class="portrait">
+        <img src="assets/scenic-route.webp" alt="Windblown passenger in a vintage convertible on a sunlit coast" width="1400" height="933" fetchpriority="high">
+      </figure>
+      <div class="hero-note">
+        <p class="hand">life in motion<span aria-hidden="true"> ✷</span></p>
+        <p>I design and build for the web, with a soft spot for the unexpected.</p>
+        <a class="underlined" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="swatch" aria-hidden="true"></div>
     </section>
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+
+    <section class="about page" id="about" aria-labelledby="about-title">
+      <figure class="sea">
+        <img src="assets/sea-in-motion.webp" alt="White surf curling over deep blue water" width="640" height="640" loading="lazy">
+      </figure>
+      <div class="about-copy">
+        <h2 id="about-title">About <em>me.</em></h2>
+        <p>I’m a curious maker with an eye for the little things. I bring design and code together to make digital experiences people enjoy using.</p>
+        <ul class="skills" aria-label="Skills">
+          <li>UI/UX design</li>
+          <li>Brand identity</li>
+          <li>Web development</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="page work-layout">
+        <h2 id="work-title">Selected<br><em>work.</em></h2>
+        <div class="projects">
+          <details>
+            <summary><span>Forma<small>Brand &amp; website concept</small></span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>A sample brand and website concept for a more considered way of living. Earthy tones, editorial typography, and a simple shopping experience bring the idea to life.</p>
+          </details>
+          <details>
+            <summary><span>Still<small>Meditation app concept</small></span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>A sample meditation app concept designed around small moments of calm. A focused interface and gentle visual language make daily mindfulness feel approachable.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact page" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Say <em>hi.</em></h2>
-      <a class="button" href="https://github.com/vaness1310">Find me on GitHub <span aria-hidden="true">↗</span></a>
+      <a class="pill" href="https://github.com/vaness1310">Find me on GitHub <span aria-hidden="true">↗</span></a>
     </section>
-    <footer><span>© <span id="year">2026</span> Vanessa Mellaunerová</span><a href="#top">Back to top ↑</a></footer>
-  </div>
-</main>
-<dialog id="project-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><p id="dialog-description"></p><button class="button" id="close-dialog">Close <span aria-hidden="true">×</span></button></dialog>
-<script>
-const projects={forma:{title:'Forma',description:'A sample brand and website concept for a more considered way of living. Earthy tones, editorial typography, and a simple shopping experience bring the idea to life.'},still:{title:'Still',description:'A sample meditation app concept designed around small moments of calm. A focused interface and gentle visual language make daily mindfulness feel approachable.'}};
-const dialog=document.getElementById('project-dialog');
-document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{const project=projects[button.dataset.project];document.getElementById('dialog-title').textContent=project.title;document.getElementById('dialog-description').textContent=project.description;dialog.showModal()}));
-document.getElementById('close-dialog').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const bounds=dialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close()}});
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
+  </main>
+  <footer class="page"><span>© Vanessa Mellaunerová</span><a class="underlined" href="#top">Back to top ↑</a></footer>
 </body>
 </html>
