@@ -1,77 +1,115 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" data-mode="editorial">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f2e9">
-  <meta name="description" content="Vanessa Mellaunerová’s personal portfolio. Design, development, and life in motion.">
-  <title>Vanessa Mellaunerová — Portfolio</title>
+  <meta name="description" content="Vanessa Mellaunerová’s portfolio in fashion editorial, journalism, and media studies.">
+  <title>Mellaunerová</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem('mellaunerova-mode') === 'calm') {
+        document.documentElement.dataset.mode = 'calm';
+      }
+    } catch {
+      // The toggle still works when storage is unavailable.
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead page">
-    <a class="wordmark" href="#top" aria-label="Vanessa Mellaunerová, home">vanessa<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a class="pill" href="#contact">Say hi <span aria-hidden="true">↗</span></a>
-    </nav>
+  <header class="masthead wrap" id="top">
+    <a class="signature" href="#top" aria-label="Vanessa Mellaunerová, home">Mellaunerová</a>
+    <div class="header-controls">
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Selected Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="mode-toggle" type="button" aria-pressed="false" hidden>Editorial / Calm Mode</button>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero page" aria-labelledby="name">
-      <div class="hero-heading">
-        <p class="label">DESIGN &amp; DEVELOPMENT</p>
-        <h1 id="name">Vanessa<br><span>Mellaunerová</span></h1>
+  <main class="wrap" id="main">
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="bio">
+        <h1 id="about-title" class="marker">About me</h1>
+        <p class="statement">Media Studies student in Prague, currently on Erasmus in Berlin.</p>
+        <p class="intro">Exploring fashion editorial, journalism, media psychology, and human storytelling.</p>
+        <p class="margin-note marker">From Prague to Berlin</p>
       </div>
-      <figure class="portrait">
-        <img src="assets/scenic-route.webp" alt="Windblown passenger in a vintage convertible on a sunlit coast" width="1400" height="933" fetchpriority="high">
+      <figure class="photo">
+        <figcaption class="section-title" aria-hidden="true">About me</figcaption>
+        <img src="editorial.jpg" alt="Hands arranging fashion magazine spreads on a table" width="800" height="534" fetchpriority="high">
       </figure>
-      <div class="hero-note">
-        <p class="hand">life in motion<span aria-hidden="true"> ✷</span></p>
-        <p>I design and build for the web, with a soft spot for the unexpected.</p>
-        <a class="underlined" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-      </div>
-      <div class="swatch" aria-hidden="true"></div>
-    </section>
-
-    <section class="about page" id="about" aria-labelledby="about-title">
-      <figure class="sea">
-        <img src="assets/sea-in-motion.webp" alt="White surf curling over deep blue water" width="640" height="640" loading="lazy">
-      </figure>
-      <div class="about-copy">
-        <h2 id="about-title">About <em>me.</em></h2>
-        <p>I’m a curious maker with an eye for the little things. I bring design and code together to make digital experiences people enjoy using.</p>
-        <ul class="skills" aria-label="Skills">
-          <li>UI/UX design</li>
-          <li>Brand identity</li>
-          <li>Web development</li>
-        </ul>
-      </div>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
-      <div class="page work-layout">
-        <h2 id="work-title">Selected<br><em>work.</em></h2>
-        <div class="projects">
-          <details>
-            <summary><span>Forma<small>Brand &amp; website concept</small></span><span class="toggle" aria-hidden="true"></span></summary>
-            <p>A sample brand and website concept for a more considered way of living. Earthy tones, editorial typography, and a simple shopping experience bring the idea to life.</p>
-          </details>
-          <details>
-            <summary><span>Still<small>Meditation app concept</small></span><span class="toggle" aria-hidden="true"></span></summary>
-            <p>A sample meditation app concept designed around small moments of calm. A focused interface and gentle visual language make daily mindfulness feel approachable.</p>
-          </details>
-        </div>
+      <div class="work-heading">
+        <h2 class="section-title" id="work-title">Highlighted<br> Works</h2>
       </div>
-    </section>
-
-    <section class="contact page" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Say <em>hi.</em></h2>
-      <a class="pill" href="https://github.com/vaness1310">Find me on GitHub <span aria-hidden="true">↗</span></a>
+      <ul class="project-list">
+        <li>
+          <article>
+            <h3>Vogue CS: Portrayal of Aging &amp; Maturity</h3>
+            <p>Bachelor’s thesis media analysis examining how female aging and visual identity are framed in Vogue Czechoslovakia 2018–2025.</p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>New Year’s Fitness Culture</h3>
+            <p>Collaborative field reportage exploring January gym-resolution culture through interviews with trainers and members.</p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>In-Depth Editorial Interview</h3>
+            <p>Long-form journalistic interview focusing on authentic storytelling and human perspective.</p>
+          </article>
+        </li>
+      </ul>
     </section>
   </main>
-  <footer class="page"><span>© Vanessa Mellaunerová</span><a class="underlined" href="#top">Back to top ↑</a></footer>
+
+  <footer class="footer wrap" id="contact">
+    <div class="footer-row">
+      <small>© 2026 Mellaunerová</small>
+      <nav aria-label="Contact and legal information">
+        <a href="https://github.com/vaness1310">GitHub contact</a>
+        <a href="#impressum">Impressum</a>
+        <a href="#privacy">Privacy Policy</a>
+      </nav>
+    </div>
+    <section class="legal" id="impressum" aria-labelledby="impressum-title">
+      <h2 id="impressum-title">Impressum</h2>
+      <p>Vanessa Mellaunerová is responsible for this personal portfolio.</p>
+      <p><a href="https://github.com/vaness1310">Contact Vanessa on GitHub</a></p>
+    </section>
+    <section class="legal" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <p>This site stores your display-mode preference in your browser. The portfolio code does not use analytics or submit form data.</p>
+    </section>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector('.mode-toggle');
+
+    function updateModeButton() {
+      toggle.setAttribute('aria-pressed', String(root.dataset.mode === 'calm'));
+    }
+
+    updateModeButton();
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      root.dataset.mode = root.dataset.mode === 'calm' ? 'editorial' : 'calm';
+      updateModeButton();
+      try {
+        localStorage.setItem('mellaunerova-mode', root.dataset.mode);
+      } catch {
+        // The current page keeps the selected mode.
+      }
+    });
+  </script>
 </body>
 </html>
