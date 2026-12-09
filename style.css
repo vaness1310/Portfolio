@@ -74,6 +74,7 @@ h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(51px, 8.4vw, 129p
 .project-list li:first-child { margin-inline-start: 14%; }
 .project-list li:nth-child(2) { margin-inline-end: 17%; }
 .project-list li:nth-child(3) { margin-inline: 8% 5%; }
+.project-list li:nth-child(4) { margin-inline-end: 11%; }
 .project-list summary {
   display: flex;
   justify-content: space-between;
@@ -101,6 +102,8 @@ h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(51px, 8.4vw, 129p
 .project-body .project-status { margin-bottom: 6px; font-size: 13px; font-weight: 700; }
 .vogue-link { display: grid; width: fit-content; gap: 6px; margin-top: 12px; font-size: 13px; }
 .vogue-link img { display: block; width: min(220px, 100%); height: auto; }
+.reva-images { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 12px; align-items: center; margin-top: 14px; }
+.reva-images img { display: block; width: 100%; height: auto; }
 
 .footer { border-top: 1px solid var(--ink); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-block: 21px; }
