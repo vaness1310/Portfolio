@@ -45,7 +45,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   border-bottom: 1px solid var(--ink);
 }
 
-.signature { font-size: clamp(30px, 3.5vw, 43px); line-height: 1; text-decoration: none; }
+.signature { font-size: clamp(28px, 3.2vw, 39px); line-height: 1; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; align-items: center; }
 nav { gap: 8px clamp(16px, 2.8vw, 40px); font-size: 13px; }
 nav a { text-decoration-color: transparent; }
