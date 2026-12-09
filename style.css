@@ -49,8 +49,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 nav { display: flex; flex-wrap: wrap; align-items: center; }
 nav { gap: 8px clamp(16px, 2.8vw, 40px); font-size: 13px; }
 nav a { text-decoration-color: transparent; }
-nav a:hover, .header-email { text-decoration-color: currentColor; }
-.header-email { overflow-wrap: anywhere; }
+nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 
 .about, .work {
   display: grid;
@@ -98,6 +98,9 @@ h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(51px, 8.4vw, 129p
 .project-body { padding: 0 20px 20px 0; }
 .project-body p { max-width: 62ch; font-size: 15px; }
 .pdf-link { font-size: 13px; }
+.project-body .project-status { margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.vogue-link { display: grid; width: fit-content; gap: 6px; margin-top: 12px; font-size: 13px; }
+.vogue-link img { display: block; width: min(220px, 100%); height: auto; }
 
 .footer { border-top: 1px solid var(--ink); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-block: 21px; }
