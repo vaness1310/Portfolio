@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "Portfolio Marker";
+  src: url("assets/portfolio-marker.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
   font-family: Caveat;
   src: url("assets/caveat-latin.ttf") format("truetype");
   font-style: normal;
@@ -13,7 +21,7 @@
   --blush: #E89BAE;
   --rule: #a7a29f;
   --gutter: clamp(20px, 5.4vw, 86px);
-  --marker: Caveat, "Segoe Print", cursive;
+  --marker: "Portfolio Marker", Caveat, "Segoe Print", cursive;
 }
 
 :root[data-mode="calm"] { --paper: #F5F2EB; }
@@ -57,7 +65,7 @@ nav a:hover { text-decoration-color: currentColor; }
 .about { align-items: start; padding-block: clamp(38px, 7vw, 104px) clamp(44px, 6vw, 90px); }
 .bio { padding-top: clamp(0px, 3vw, 46px); }
 h1, h2, h3, p, figure, ul { margin: 0; }
-h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(76px, 10.1vw, 154px); line-height: .9; letter-spacing: -.035em; }
+h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(76px, 10.1vw, 154px); line-height: 1.04; letter-spacing: 0; }
 .statement { max-width: 23ch; font-size: clamp(21px, 2.5vw, 37px); font-weight: 800; line-height: 1.04; letter-spacing: -.038em; text-transform: uppercase; }
 .intro { max-width: 37ch; margin-top: 19px; }
 .margin-note { width: fit-content; margin: 30px 0 0 clamp(8px, 5vw, 70px); font-size: clamp(25px, 3vw, 39px); line-height: 1; transform: rotate(-5deg); }
