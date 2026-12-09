@@ -74,9 +74,36 @@ h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(76px, 10.1vw, 154
 
 .work { align-items: start; padding-block: clamp(29px, 4.6vw, 65px) clamp(44px, 6vw, 90px); border-top: 1px solid var(--rule); }
 .project-list { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
-.project-list li { padding: 16px 0 19px; border-bottom: 1px solid var(--rule); }
-.project-list h3 { margin-bottom: 5px; font-size: clamp(16px, 1.65vw, 23px); line-height: 1.2; letter-spacing: -.025em; }
-.project-list p { max-width: 52ch; font-size: 14px; }
+.project-list li { border-bottom: 1px solid var(--rule); }
+.project-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding-block: 12px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.project-list summary::-webkit-details-marker { display: none; }
+.project-list summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.project-list summary:hover > :first-child { text-decoration: underline; text-underline-offset: .25em; }
+.project-arrow { flex: 0 0 18px; height: 1px; margin-right: 1px; background: currentColor; position: relative; }
+.project-arrow::after { content: ""; width: 5px; height: 5px; position: absolute; right: 0; top: -2px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+.project-list details[open] .project-arrow { transform: rotate(90deg); }
+.project-body { padding: 0 20px 20px 0; }
+.project-body p { max-width: 62ch; font-size: 15px; }
+.interview-header { padding-block: 9px 22px; }
+.interview-header h3 { max-width: 27ch; margin-bottom: 12px; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.045em; line-height: 1.05; }
+.pdf-link { font-size: 13px; }
+.qa + .qa { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.qa h4 { margin: 0 0 7px; font-size: 16px; line-height: 1.3; }
+.qa p + p { margin-top: .8em; }
 
 .footer { border-top: 1px solid var(--ink); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-block: 21px; }
