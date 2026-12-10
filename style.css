@@ -122,14 +122,40 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   .bio-star::after { inset: -14% -13% -5% 10%; }
 }
 @media (min-width: 1200px) {
+  .bio { margin-bottom: -36px; }
   .bio-star {
-    margin-bottom: -36px;
-    shape-outside: polygon(60% -8%, 75% 3%, 78% 35%, 118% 39%, 117% 49%, 87% 74%, 95% 115%, 83% 116%, 56% 91%, 22% 111%, 18% 107%, 32% 70%, 4% 39%, 7% 29%, 47% 30%) border-box;
+    --star-size: clamp(218px, 29.5vw, 425px);
+    --star-overhang: clamp(72px, 16vw, 232px);
+    width: calc(var(--star-size) - var(--star-overhang));
+    height: calc(var(--star-size) * 1.03);
+    aspect-ratio: auto;
+    margin-right: 0;
+    shape-margin: 4px;
+    /* Only the left edge of the artwork affects the text column. */
+    shape-outside: polygon(
+      100% 0%, 100% 100%,
+      calc(var(--star-size) * .19 + 12px) 100%,
+      calc(var(--star-size) * .22 + 12px) 92%,
+      calc(var(--star-size) * .26 + 12px) 81%,
+      calc(var(--star-size) * .31 + 12px) 69%,
+      calc(var(--star-size) * .17 + 12px) 53%,
+      calc(var(--star-size) * .077 + 12px) 40%,
+      calc(var(--star-size) * .053 + 12px) 35%,
+      calc(var(--star-size) * .062 + 12px) 31%,
+      100% 29%
+    ) border-box;
   }
-  .bio-star::after { inset: -8% -19% -16% 4%; }
+  .bio-star::after {
+    inset: calc(var(--star-size) * -.08) auto auto calc(var(--star-size) * .04 + 12px);
+    width: calc(var(--star-size) * 1.15);
+    height: calc(var(--star-size) * 1.24);
+  }
+}
+@media (min-width: 1200px) and (max-width: 1239px) {
+  .bio { margin-bottom: -25px; }
 }
 @media (min-width: 1240px) and (max-width: 1320px) {
-  .bio-star { margin-bottom: -14px; }
+  .bio { margin-bottom: -14px; }
 }
 @media (max-width: 767px) {
   .bio-star {
