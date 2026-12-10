@@ -5,7 +5,7 @@ themeToggle.addEventListener('click', () => {
   const root = document.documentElement;
   const isSilver = root.dataset.theme !== 'silver';
   root.dataset.theme = isSilver ? 'silver' : 'cream';
-  themeToggle.setAttribute('aria-pressed', String(isSilver));
+  themeToggle.textContent = isSilver ? 'Beige Mode' : 'Silver Mode';
 });
 
 const lightbox = document.querySelector('.lightbox');
