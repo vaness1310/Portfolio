@@ -109,7 +109,7 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   position: absolute;
   inset: 0;
   background-color: var(--blush);
-  opacity: .62;
+  opacity: .30;
   -webkit-mask-image: url("#about-star-mask");
   mask-image: url("#about-star-mask");
   mask-mode: alpha;
