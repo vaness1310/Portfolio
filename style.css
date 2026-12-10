@@ -44,7 +44,7 @@
 }
 
 /* Hide the artwork while keeping its text-wrapping float in place. */
-:root[data-theme="silver"] .bio-star::after { display: none; }
+:root[data-theme="silver"] .bio-star-anchor::after { display: none; }
 
 * { box-sizing: border-box; }
 html, body { min-height: 100vh; width: 100%; }
@@ -102,22 +102,26 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
 .intro { display: flow-root; max-width: 58ch; }
 .intro p ~ p { margin-top: .85em; }
 .about-mask-definitions { position: absolute; }
-.bio-star {
-  position: relative;
-  z-index: 1;
+/* Stacked floats follow the star's left edge without relying on shape-outside. */
+.intro {
+  --star-size: clamp(112px, 20vw, 164px);
+  --star-reach: calc(var(--star-size) - 10px);
+}
+.bio-star-band {
   float: right;
-  width: clamp(112px, 20vw, 164px);
-  aspect-ratio: 1;
-  margin-top: 1.3em;
-  shape-outside: polygon(49% 0%, 62% 9%, 64% 35%, 99% 38%, 98% 46%, 72% 66%, 79% 99%, 69% 100%, 45% 80%, 16% 96%, 12% 93%, 24% 63%, 0% 38%, 3% 30%, 37% 31%) border-box;
-  shape-margin: 10px;
+  clear: right;
+  width: max(0px, calc(var(--star-reach) - var(--star-size) * var(--edge) + 7px));
+  height: calc(var(--star-size) * var(--band));
   pointer-events: none;
 }
-.bio-star::after {
+.bio-star-anchor { position: relative; z-index: 1; margin-top: 1.3em; }
+.bio-star-anchor::after {
   content: "";
   position: absolute;
-  inset: 0;
-  transform: translateX(10px);
+  top: 0;
+  right: calc(var(--star-reach) - var(--star-size));
+  width: var(--star-size);
+  height: var(--star-size);
   background-color: var(--blush);
   opacity: .62;
   -webkit-mask-image: url("#about-star-mask");
@@ -126,30 +130,13 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
 }
 .bio-star-wide { display: none; }
 @media (min-width: 1024px) {
-  .intro > .bio-star:not(.bio-star-wide) { display: none; }
-
-  .bio-star-wide {
+  .intro {
     --star-size: clamp(190px, 16vw, 208px);
-    display: block;
-    width: calc(var(--star-size) * .31);
-    height: calc(var(--star-size) * .95);
-    margin-top: 6em;
-    shape-margin: 7px;
-    /* Only the part of the silhouette inside the bio column wraps text. */
-    shape-outside: polygon(
-      100% 0%, 100% 100%, 38% 100%, 36% 97%, 39% 91%,
-      45% 84%, 53% 76%, 61% 70%, 64% 67%, 55% 63%,
-      45% 59%, 33% 54%, 22% 49%, 11% 44%, 4% 41%,
-      2% 37%, 5% 34%, 10% 32%, 100% 32%
-    ) border-box;
+    --star-reach: calc(var(--star-size) * .31);
   }
-
-  .bio-star-wide::after {
-    inset: 0 auto auto 0;
-    width: var(--star-size);
-    height: var(--star-size);
-    transform: none;
-  }
+  .bio-star-wide { display: block; }
+  .bio-star-compact { display: none; }
+  .bio-star-wide.bio-star-anchor { margin-top: 6em; }
 }
 .section-title { color: var(--blush); font-size: clamp(40px, 10vw, 64px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
