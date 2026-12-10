@@ -29,7 +29,7 @@
 :root[data-theme="cute"] { --rule: #796D73; }
 
 :root[data-theme="cute"] body {
-  background-image: linear-gradient(rgb(248 245 240 / 80%), rgb(248 245 240 / 80%)), url("assets/cute-leopard.jpg");
+  background-image: linear-gradient(rgb(248 245 240 / 74%), rgb(248 245 240 / 74%)), url("assets/cute-leopard.jpg");
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
