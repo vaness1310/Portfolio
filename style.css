@@ -76,7 +76,7 @@ nav a { text-decoration-color: transparent; }
 nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 .footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .theme-toggle { padding: 4px 8px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
-.theme-toggle:hover, .theme-toggle[aria-pressed="true"] { background: var(--blush); }
+.theme-toggle:hover, .theme-toggle[aria-pressed="true"] { background: #c0c0c0; }
 
 .about, .work {
   display: grid;
