@@ -26,10 +26,18 @@
   --marker: "Portfolio Marker", Caveat, "Segoe Print", cursive;
 }
 
-:root[data-theme="pink"] {
-  --paper: #FBE0EB;
-  --blush: var(--cream);
-  --rule: #796D73;
+:root[data-theme="cute"] { --rule: #796D73; }
+
+:root[data-theme="cute"] body {
+  background-image: linear-gradient(rgb(248 245 240 / 80%), rgb(248 245 240 / 80%)), url("assets/cute-leopard.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+:root[data-theme="cute"] .section-title {
+  -webkit-text-stroke: 1px #88566a;
+  paint-order: stroke fill;
 }
 
 * { box-sizing: border-box; }
@@ -60,6 +68,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   height: 1.33em;
   clip-path: polygon(52.5% 8.8%, 63.1% 40.8%, 91.8% 45.3%, 69.3% 59%, 71.4% 81.7%, 52.6% 69.6%, 27% 83.5%, 36.7% 54%, 14.8% 27.8%, 45.6% 38%);
 }
+.signature .signature-star { margin-inline-start: -.14em; }
+.footer-signature { display: inline-flex; align-items: center; }
 nav { display: flex; flex-wrap: wrap; align-items: center; }
 nav { gap: 8px clamp(16px, 2.8vw, 40px); font-size: 13px; }
 nav a { text-decoration-color: transparent; }
@@ -75,18 +85,12 @@ nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 }
 
 .about { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-block: clamp(38px, 7vw, 104px) clamp(44px, 6vw, 90px); }
-.bio { padding-top: clamp(0px, 3vw, 46px); }
 h1, h2, h3, p, figure, ul { margin: 0; }
-h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(51px, 8.4vw, 129px); line-height: 1.04; letter-spacing: 0; }
-.statement { max-width: 23ch; font-size: clamp(21px, 2.5vw, 37px); font-weight: 800; line-height: 1.04; letter-spacing: -.038em; text-transform: uppercase; }
-.intro { max-width: 58ch; margin-top: 19px; }
-.intro p + p { margin-top: 1em; }
+h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129px); line-height: .96; letter-spacing: 0; }
+.intro { max-width: 58ch; }
+.intro p + p { margin-top: .85em; }
 .section-title { color: var(--blush); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
-.about-visuals { display: grid; gap: clamp(12px, 2vw, 23px); min-width: 0; }
-.about-route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(6px, 1.2vw, 14px); font-size: clamp(22px, 3vw, 34px); line-height: 1; }
-.about-route svg { display: block; width: 100%; height: auto; }
-.wedding-photo { width: 58%; justify-self: end; }
 
 .work { align-items: start; padding-block: clamp(29px, 4.6vw, 65px) clamp(44px, 6vw, 90px); border-top: 1px solid var(--rule); }
 .project-list { display: grid; gap: clamp(9px, 1.6vw, 22px); list-style: none; padding: 0; }
@@ -185,8 +189,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .masthead { align-items: flex-start; flex-direction: column; }
   .header-controls { width: 100%; justify-content: space-between; }
   .about, .work { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
-  .bio { padding-top: 0; }
-  .wedding-photo { width: 72%; }
   h1 { font-size: clamp(47px, 12.5vw, 79px); }
   .section-title { font-size: clamp(40px, 10vw, 64px); }
   .work-heading br { display: none; }

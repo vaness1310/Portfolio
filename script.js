@@ -3,9 +3,9 @@ const themeToggle = document.querySelector('.theme-toggle');
 themeToggle.hidden = false;
 themeToggle.addEventListener('click', () => {
   const root = document.documentElement;
-  const isPink = root.dataset.theme !== 'pink';
-  root.dataset.theme = isPink ? 'pink' : 'cream';
-  themeToggle.setAttribute('aria-pressed', String(isPink));
+  const isCute = root.dataset.theme !== 'cute';
+  root.dataset.theme = isCute ? 'cute' : 'cream';
+  themeToggle.setAttribute('aria-pressed', String(isCute));
 });
 
 const lightbox = document.querySelector('.lightbox');
