@@ -132,11 +132,11 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
 @media (min-width: 1024px) {
   .intro {
     --star-size: clamp(190px, 16vw, 208px);
-    --star-reach: calc(var(--star-size) * .31);
+    --star-reach: calc(var(--star-size) * .52);
   }
   .bio-star-wide { display: block; }
   .bio-star-compact { display: none; }
-  .bio-star-wide.bio-star-anchor { margin-top: 6em; }
+  .bio-star-wide.bio-star-anchor { margin-top: 6.65em; }
 }
 .section-title { color: var(--blush); font-size: clamp(40px, 10vw, 64px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
