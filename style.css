@@ -112,7 +112,7 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
 .intro { max-width: 58ch; }
 .intro p ~ p { margin-top: .85em; }
 .section-title { color: var(--blush); font-size: clamp(40px, 10vw, 64px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
-.about .photo { width: 90%; margin-inline: auto; }
+.about .photo { width: 90%; margin-inline: 0 auto; }
 .photo img { display: block; width: 100%; height: auto; }
 
 .work { gap: 30px; padding-block: 26px 42px; border-top: 1px solid var(--rule); }
