@@ -27,14 +27,9 @@
 }
 
 :root[data-theme="pink"] {
-  --paper: #F8D3E0;
+  --paper: #FBE0EB;
   --blush: var(--cream);
   --rule: #796D73;
-}
-
-:root[data-theme="pink"] .section-title {
-  -webkit-text-stroke: 1px #88566A;
-  paint-order: stroke fill;
 }
 
 * { box-sizing: border-box; }
@@ -58,7 +53,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   border-bottom: 1px solid var(--ink);
 }
 
-.signature { font-size: clamp(24px, 2.8vw, 34px); line-height: 1; text-decoration: none; }
+.signature { display: inline-flex; align-items: center; font-size: clamp(24px, 2.8vw, 34px); line-height: 1; text-decoration: none; }
+.signature-star {
+  display: block;
+  width: 1.33em;
+  height: 1.33em;
+  clip-path: polygon(52.5% 8.8%, 63.1% 40.8%, 91.8% 45.3%, 69.3% 59%, 71.4% 81.7%, 52.6% 69.6%, 27% 83.5%, 36.7% 54%, 14.8% 27.8%, 45.6% 38%);
+}
 nav { display: flex; flex-wrap: wrap; align-items: center; }
 nav { gap: 8px clamp(16px, 2.8vw, 40px); font-size: 13px; }
 nav a { text-decoration-color: transparent; }
@@ -80,7 +81,7 @@ h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(51px, 8.4vw, 129p
 .statement { max-width: 23ch; font-size: clamp(21px, 2.5vw, 37px); font-weight: 800; line-height: 1.04; letter-spacing: -.038em; text-transform: uppercase; }
 .intro { max-width: 58ch; margin-top: 19px; }
 .intro p + p { margin-top: 1em; }
-.section-title { color: var(--blush); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
+.section-title { color: var(--rose); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
 
 .work { align-items: start; padding-block: clamp(29px, 4.6vw, 65px) clamp(44px, 6vw, 90px); border-top: 1px solid var(--rule); }
