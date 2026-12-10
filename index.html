@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Vanessa Mellaunerová’s portfolio in fashion editorial, journalism, and media studies.">
   <title>Mellaunerová ★</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script src="script.js?v=2" defer></script>
 </head>
 <body>
@@ -28,10 +28,8 @@
         <h1 id="about-title" class="marker">About myself</h1>
         <div class="intro">
           <p>I’m a Media Studies and Journalism student at Metropolitan University Prague, currently in Berlin for an exchange semester. Driven by curiosity, visual aesthetics, and the freedom to experiment, I’d much rather play with ideas, change directions, and follow my creative intuition across fashion, culture, and visual design than stick to strict rules or spreadsheets.</p>
+          <div class="bio-star" aria-hidden="true"></div>
           <p>As a journalism student, I love connecting with people and observing how stories are told. I’m fascinated by how people think and how the human brain works, and I naturally bond with others over fun, creative topics. Fashion and styling are also a huge part of how I express myself—picking an outfit for the day is basically my favorite daily playground.</p>
-          <svg class="bio-star" viewBox="0 65 860 1030" aria-hidden="true" focusable="false">
-            <image href="assets/about-star.jpg" width="896" height="1168" />
-          </svg>
           <p>Outside of uni, helping out in theatre and wedding events showed me how creative ideas actually come alive behind the scenes to create unforgettable memories. I don’t have every step mapped out yet—I’m just here to stay open-minded and create work that feels authentic and alive.</p>
           <p>Everything involving design, fashion, or any other form of creative expression is where I feel the most myself.</p>
         </div>
@@ -123,5 +121,15 @@
     <button class="lightbox-close" type="button" aria-label="Close image preview" autofocus>×</button>
     <div class="lightbox-media"><img alt=""></div>
   </dialog>
+  <svg class="about-mask-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="star-to-alpha" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -3 0 0 2.95" />
+      </filter>
+      <mask id="about-star-mask" maskContentUnits="objectBoundingBox" mask-type="alpha">
+        <image href="Star.jpeg" x="-.065" y="-.599" width="1.125" height="2" filter="url(#star-to-alpha)" preserveAspectRatio="none" />
+      </mask>
+    </defs>
+  </svg>
 </body>
 </html>
