@@ -124,6 +124,33 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
   mask-image: url("#about-star-mask");
   mask-mode: alpha;
 }
+.bio-star-wide { display: none; }
+@media (min-width: 1024px) {
+  .intro > .bio-star:not(.bio-star-wide) { display: none; }
+
+  .bio-star-wide {
+    --star-size: clamp(360px, 33vw, 430px);
+    display: block;
+    width: calc(var(--star-size) * .37);
+    height: calc(var(--star-size) * .95);
+    margin-top: .15em;
+    shape-margin: 8px;
+    /* Only the part of the silhouette inside the bio column wraps text. */
+    shape-outside: polygon(
+      100% 0%, 100% 100%, 38% 100%, 36% 97%, 39% 91%,
+      45% 84%, 53% 76%, 61% 70%, 64% 67%, 55% 63%,
+      45% 59%, 33% 54%, 22% 49%, 11% 44%, 4% 41%,
+      2% 37%, 5% 34%, 10% 32%, 100% 32%
+    ) border-box;
+  }
+
+  .bio-star-wide::after {
+    inset: 0 auto auto 0;
+    width: var(--star-size);
+    height: var(--star-size);
+    transform: none;
+  }
+}
 .section-title { color: var(--blush); font-size: clamp(40px, 10vw, 64px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
 
