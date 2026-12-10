@@ -16,6 +16,9 @@
 
 :root {
   color-scheme: light;
+  --silver-surface:
+    linear-gradient(rgb(245 245 245 / 49%), rgb(245 245 245 / 49%)) center / cover no-repeat,
+    #b6b5b0 url("Silver.jpeg?v=2") center center / cover no-repeat;
   --cream: #F5F2EB;
   --rose: #E89BAE;
   --paper: var(--cream);
@@ -27,9 +30,8 @@
 
 :root[data-theme="silver"] {
   --rule: #626665;
-  background:
-    linear-gradient(rgb(245 245 245 / 49%), rgb(245 245 245 / 49%)) center / cover no-repeat fixed,
-    #b6b5b0 url("Silver.jpeg?v=2") center center / cover no-repeat fixed;
+  background: var(--silver-surface);
+  background-attachment: fixed;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
 }
@@ -87,7 +89,7 @@ nav { gap: 8px 18px; font-size: 13px; }
 nav a { text-decoration-color: transparent; }
 nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 .footer a[href^="mailto:"] { overflow-wrap: anywhere; }
-.theme-toggle { min-width: 88px; padding: 4px 8px; border: 1px solid currentColor; border-radius: 999px; background: #c0c0c0; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.theme-toggle { min-width: 88px; padding: 4px 8px; border: 1px solid currentColor; border-radius: 999px; background: var(--silver-surface); color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
 :root[data-theme="silver"] .theme-toggle { background: var(--cream); }
 .theme-toggle:hover { filter: brightness(.97); }
 
