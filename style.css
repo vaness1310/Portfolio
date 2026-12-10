@@ -34,7 +34,6 @@
   image-rendering: high-quality;
 }
 
-:root[data-theme="silver"] body,
 :root[data-theme="silver"] .reva-frame {
   background: transparent;
 }
@@ -49,8 +48,14 @@
 
 * { box-sizing: border-box; }
 html, body { min-height: 100vh; width: 100%; }
-html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+html {
+  background:
+    linear-gradient(rgb(245 242 235 / 52%), rgb(245 242 235 / 52%)) center / cover no-repeat fixed,
+    var(--paper) url("assets/beige-paper.jpg") center / cover no-repeat fixed;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+body { margin: 0; color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
 a { color: inherit; text-underline-offset: .23em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 ::selection { color: var(--ink); background: var(--blush); }
@@ -101,7 +106,7 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
   position: relative;
   z-index: 1;
   float: right;
-  width: clamp(108px, 19vw, 150px);
+  width: clamp(112px, 20vw, 164px);
   aspect-ratio: 1;
   margin-top: 1.3em;
   shape-outside: polygon(49% 0%, 62% 9%, 64% 35%, 99% 38%, 98% 46%, 72% 66%, 79% 99%, 69% 100%, 45% 80%, 16% 96%, 12% 93%, 24% 63%, 0% 38%, 3% 30%, 37% 31%) border-box;
@@ -112,6 +117,7 @@ h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96
   content: "";
   position: absolute;
   inset: 0;
+  transform: translateX(10px);
   background-color: var(--blush);
   opacity: .62;
   -webkit-mask-image: url("#about-star-mask");
