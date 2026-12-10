@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Vanessa Mellaunerová’s portfolio in fashion editorial, journalism, and media studies.">
   <title>Mellaunerová.</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -16,6 +17,7 @@
         <a href="#about">About</a>
         <a href="#work">Selected Works</a>
         <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>Pink theme</button>
       </nav>
     </div>
   </header>
@@ -46,10 +48,10 @@
             <div class="project-body">
               <p class="project-status">Research in Progress, 2026–2027</p>
               <p>Bachelor’s thesis media analysis examining how female aging and visual identity are framed in Vogue Czechoslovakia 2018–2025.</p>
-              <a class="vogue-link" href="https://www.vogue.cz">
+              <div class="vogue-link">
                 <img src="assets/vogue-cs.jpg" alt="Vogue CS" width="1280" height="669" loading="lazy">
-                <span>Vogue.cz</span>
-              </a>
+                <a href="https://www.vogue.cz">Vogue.cz</a>
+              </div>
             </div>
           </details>
         </li>
@@ -59,7 +61,6 @@
             <div class="project-body">
               <p>Collaborative field reportage exploring January gym-resolution culture through interviews with trainers and members. We filmed at Xfitness in Smíchov (Prague 5) and edited the report in DaVinci Resolve.</p>
               <div class="fitness-images">
-                <img class="fitness-logo" src="assets/fitness-1.png" alt="Xfitness logo" width="624" height="491" loading="lazy">
                 <img src="assets/fitness-2.jpg" alt="The team filming an interview at Xfitness" width="1179" height="1565" loading="lazy">
                 <img src="assets/fitness-3.jpg" alt="The fitness report being edited in DaVinci Resolve" width="1179" height="1567" loading="lazy">
               </div>
@@ -114,5 +115,9 @@
     </section>
   </footer>
 
+  <dialog class="lightbox" aria-label="Image preview">
+    <button class="lightbox-close" type="button" aria-label="Close image preview" autofocus>×</button>
+    <div class="lightbox-media"><img alt=""></div>
+  </dialog>
 </body>
 </html>
