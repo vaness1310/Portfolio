@@ -87,8 +87,21 @@ nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 .about { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-block: clamp(38px, 7vw, 104px) clamp(44px, 6vw, 90px); }
 h1, h2, h3, p, figure, ul { margin: 0; }
 h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129px); line-height: .96; letter-spacing: 0; }
-.intro { max-width: 58ch; }
-.intro p + p { margin-top: .85em; }
+.intro { display: flow-root; max-width: 58ch; }
+.intro p ~ p { margin-top: .85em; }
+.bio-star {
+  float: right;
+  width: clamp(195px, 22vw, 320px);
+  height: auto;
+  margin-right: calc(-1 * clamp(64px, 13vw, 190px));
+  shape-outside: polygon(39% 0%, 62% 25%, 100% 9%, 71% 49%, 94% 82%, 59% 65%, 24% 100%, 31% 55%, 0% 39%, 33% 30%) border-box;
+  shape-margin: 18px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .bio-star { display: none; }
+}
 .section-title { color: var(--blush); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
 
