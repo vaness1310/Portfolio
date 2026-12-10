@@ -27,8 +27,14 @@
 }
 
 :root[data-theme="pink"] {
-  --paper: var(--rose);
+  --paper: #F8D3E0;
   --blush: var(--cream);
+  --rule: #796D73;
+}
+
+:root[data-theme="pink"] .section-title {
+  -webkit-text-stroke: 1px #88566A;
+  paint-order: stroke fill;
 }
 
 * { box-sizing: border-box; }
