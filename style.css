@@ -102,14 +102,28 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   margin-bottom: 0;
   shape-outside: polygon(49% 0%, 62% 9%, 64% 35%, 99% 38%, 98% 46%, 72% 66%, 79% 99%, 69% 100%, 45% 80%, 16% 96%, 12% 93%, 24% 63%, 0% 38%, 3% 30%, 37% 31%) border-box;
   shape-margin: 18px;
+  pointer-events: none;
+}
+.bio-star::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-color: var(--blush);
   -webkit-mask-image: url("#about-star-mask");
   mask-image: url("#about-star-mask");
   mask-mode: alpha;
-  pointer-events: none;
 }
 @media (min-width: 1200px) {
-  .bio-star { margin-bottom: -36px; }
+  .bio-star {
+    margin-bottom: -36px;
+    shape-outside: polygon(55.86% -3%, 70.68% 7.44%, 72.96% 37.6%, 112.86% 41.08%, 111.72% 50.36%, 82.08% 73.56%, 90.06% 111.84%, 78.66% 113%, 51.3% 89.8%, 18.24% 108.36%, 13.68% 104.88%, 27.36% 70.08%, 0% 41.08%, 3.42% 31.8%, 42.18% 32.96%) border-box;
+    shape-margin: 9px;
+  }
+  /* Extend the artwork beyond the float without extending the layout. */
+  .bio-star::after { inset: -3% -14% -13% 0; }
+}
+@media (min-width: 1240px) and (max-width: 1320px) {
+  .bio-star { margin-bottom: -14px; }
 }
 @media (max-width: 767px) {
   .bio-star {
