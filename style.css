@@ -95,10 +95,10 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   position: relative;
   z-index: 1;
   float: right;
-  width: clamp(200px, 27vw, 390px);
+  width: clamp(218px, 29.5vw, 425px);
   aspect-ratio: 1;
   margin-top: 2.3em;
-  margin-right: calc(-1 * clamp(64px, 14vw, 205px));
+  margin-right: calc(-1 * clamp(72px, 16vw, 232px));
   margin-bottom: 0;
   shape-outside: polygon(49% 0%, 62% 9%, 64% 35%, 99% 38%, 98% 46%, 72% 66%, 79% 99%, 69% 100%, 45% 80%, 16% 96%, 12% 93%, 24% 63%, 0% 38%, 3% 30%, 37% 31%) border-box;
   shape-margin: 18px;
@@ -109,11 +109,11 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   pointer-events: none;
 }
 @media (min-width: 1200px) {
-  .bio-star { margin-bottom: -24px; }
+  .bio-star { margin-bottom: -36px; }
 }
 @media (max-width: 767px) {
   .bio-star {
-    width: clamp(100px, 18vw, 138px);
+    width: clamp(108px, 19vw, 150px);
     margin-top: 1.3em;
     margin-right: 0;
     shape-margin: 10px;
