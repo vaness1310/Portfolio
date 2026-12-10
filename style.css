@@ -22,7 +22,6 @@
   --ink: #1A1A1A;
   --blush: var(--rose);
   --rule: #a7a29f;
-  --gutter: clamp(20px, 5.4vw, 86px);
   --marker: "Portfolio Marker", Caveat, "Segoe Print", cursive;
 }
 
@@ -30,7 +29,9 @@
   --rule: #626665;
   background:
     linear-gradient(rgb(245 245 245 / 49%), rgb(245 245 245 / 49%)) center / cover no-repeat fixed,
-    #b6b5b0 url("assets/silver-wallpaper.jpg") center / cover no-repeat fixed;
+    #b6b5b0 url("Silver.jpeg?v=2") center center / cover no-repeat fixed;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
 }
 
 :root[data-theme="silver"] body,
@@ -47,27 +48,27 @@
 :root[data-theme="silver"] .bio-star::after { display: none; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html, body { min-height: 100vh; width: 100%; }
+html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
 a { color: inherit; text-underline-offset: .23em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 ::selection { color: var(--ink); background: var(--blush); }
-.wrap { width: min(1280px, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.page-shell { max-width: 720px; width: 100%; margin: 0 auto; padding: 0 24px; }
 .marker, .signature { font-family: var(--marker); font-weight: 700; }
 .skip { position: absolute; z-index: 1; left: 16px; padding: 8px 14px; background: var(--blush); transform: translateY(-130%); }
 .skip:focus { transform: translateY(8px); }
 
 .masthead {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px 28px;
-  min-height: 84px;
-  padding-block: 22px 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 20px 14px;
   border-bottom: 1px solid var(--ink);
 }
 
-.signature { display: inline-flex; align-items: center; font-size: clamp(24px, 2.8vw, 34px); line-height: 1; text-decoration: none; }
+.signature { display: inline-flex; align-items: center; font-size: clamp(24px, 4vw, 30px); line-height: 1; text-decoration: none; }
 .signature-star {
   display: block;
   width: 1.33em;
@@ -77,7 +78,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .signature .signature-star { margin-inline-start: -.14em; }
 .footer-signature { display: inline-flex; align-items: center; }
 nav { display: flex; flex-wrap: wrap; align-items: center; }
-nav { gap: 8px clamp(16px, 2.8vw, 40px); font-size: 13px; }
+nav { gap: 8px 18px; font-size: 13px; }
 nav a { text-decoration-color: transparent; }
 nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 .footer a[href^="mailto:"] { overflow-wrap: anywhere; }
@@ -87,14 +88,12 @@ nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 
 .about, .work {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .87fr);
-  column-gap: clamp(32px, 8vw, 128px);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.about { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-block: clamp(38px, 7vw, 104px) 12px; }
+.about { gap: 32px; padding-block: 26px 12px; }
 h1, h2, h3, p, figure, ul { margin: 0; }
-h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129px); line-height: .96; letter-spacing: 0; }
-.bio { margin-top: clamp(-32px, -2.2vw, -16px); }
+h1 { margin-bottom: 16px; font-size: clamp(47px, 12.5vw, 79px); line-height: .96; letter-spacing: 0; }
 .intro { display: flow-root; max-width: 58ch; }
 .intro p ~ p { margin-top: .85em; }
 .about-mask-definitions { position: absolute; }
@@ -102,13 +101,11 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   position: relative;
   z-index: 1;
   float: right;
-  width: clamp(218px, 29.5vw, 425px);
+  width: clamp(108px, 19vw, 150px);
   aspect-ratio: 1;
-  margin-top: 2.3em;
-  margin-right: calc(-1 * clamp(72px, 16vw, 232px));
-  margin-bottom: 0;
+  margin-top: 1.3em;
   shape-outside: polygon(49% 0%, 62% 9%, 64% 35%, 99% 38%, 98% 46%, 72% 66%, 79% 99%, 69% 100%, 45% 80%, 16% 96%, 12% 93%, 24% 63%, 0% 38%, 3% 30%, 37% 31%) border-box;
-  shape-margin: 18px;
+  shape-margin: 10px;
   pointer-events: none;
 }
 .bio-star::after {
@@ -121,58 +118,11 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   mask-image: url("#about-star-mask");
   mask-mode: alpha;
 }
-@media (min-width: 768px) {
-  .bio-star {
-    shape-outside: polygon(60% -11%, 74% 0%, 76% 28%, 111% 31%, 110% 41%, 84% 61%, 91% 104%, 81% 105%, 55% 83%, 27% 102%, 22% 98%, 35% 63%, 10% 31%, 13% 22%, 48% 23%) border-box;
-    shape-margin: 9px;
-  }
-  /* Extend the artwork toward the photo without increasing the float height. */
-  .bio-star::after { inset: -14% -13% -5% 10%; }
-}
-@media (min-width: 1200px) {
-  .bio { margin-bottom: -36px; }
-  .bio-star {
-    --star-size: clamp(218px, 29.5vw, 425px);
-    --star-overhang: clamp(72px, 16vw, 232px);
-    width: calc(var(--star-size) - var(--star-overhang));
-    height: calc(var(--star-size) * 1.03);
-    aspect-ratio: auto;
-    margin-right: 0;
-    shape-margin: 6px;
-    /* Percent coordinates follow the visible left edge of the mask. */
-    shape-outside: polygon(
-      100% 0%, 100% 100%,
-      47% 100%, 51% 93%, 56% 88%, 65% 79%, 70% 74%,
-      73% 69%, 71% 67%, 66% 64%, 55% 60%, 46% 55%,
-      37% 50%, 30% 45%, 22% 40%, 18% 38%, 17% 36%,
-      18% 33%, 20% 31%, 21% 29%, 100% 29%
-    ) border-box;
-  }
-  .bio-star::after {
-    inset: calc(var(--star-size) * -.08) auto auto calc(var(--star-size) * .04 + 12px);
-    width: calc(var(--star-size) * 1.15);
-    height: calc(var(--star-size) * 1.24);
-  }
-}
-@media (min-width: 1200px) and (max-width: 1239px) {
-  .bio { margin-bottom: -25px; }
-}
-@media (min-width: 1240px) and (max-width: 1320px) {
-  .bio { margin-bottom: -14px; }
-}
-@media (max-width: 767px) {
-  .bio-star {
-    width: clamp(108px, 19vw, 150px);
-    margin-top: 1.3em;
-    margin-right: 0;
-    shape-margin: 10px;
-  }
-}
-.section-title { color: var(--blush); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
+.section-title { color: var(--blush); font-size: clamp(40px, 10vw, 64px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
 
-.work { align-items: start; padding-block: clamp(29px, 4.6vw, 65px) clamp(44px, 6vw, 90px); border-top: 1px solid var(--rule); }
-.project-list { display: grid; gap: clamp(9px, 1.6vw, 22px); list-style: none; padding: 0; }
+.work { gap: 30px; padding-block: 26px 42px; border-top: 1px solid var(--rule); }
+.project-list { display: grid; gap: 10px; list-style: none; padding: 0; }
 .project-list li { border-block: 1px solid var(--rule); }
 .project-list li:first-child { margin-inline-start: 14%; }
 .project-list li:nth-child(2) { margin-inline-end: 17%; }
@@ -261,17 +211,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .legal h2 { margin-bottom: 7px; font-size: 21px; }
 .legal p { margin-bottom: 5px; }
 
-@media (max-width: 900px) {
-  .about, .work { column-gap: clamp(26px, 5vw, 48px); }
-}
-@media (max-width: 650px) {
-  .masthead { align-items: flex-start; flex-direction: column; }
-  .header-controls { width: 100%; justify-content: space-between; }
-  .about, .work { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
-  h1 { font-size: clamp(47px, 12.5vw, 79px); }
-  .section-title { font-size: clamp(40px, 10vw, 64px); }
-  .work-heading br { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
