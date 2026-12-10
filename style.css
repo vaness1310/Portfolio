@@ -26,19 +26,17 @@
   --marker: "Portfolio Marker", Caveat, "Segoe Print", cursive;
 }
 
-:root[data-theme="cute"] { --rule: #796D73; }
-
-:root[data-theme="cute"] body {
-  background-image: linear-gradient(rgb(248 245 240 / 74%), rgb(248 245 240 / 74%)), url("assets/cute-leopard.jpg");
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
+:root[data-theme="silver"] {
+  background: #b6b5b0 url("Silver.jpeg") center / cover no-repeat fixed;
 }
 
-:root[data-theme="cute"] .section-title {
-  -webkit-text-stroke: 1px #88566a;
-  paint-order: stroke fill;
+:root[data-theme="silver"] body,
+:root[data-theme="silver"] .reva-frame {
+  background: transparent;
 }
+
+/* Hide the artwork while keeping its text-wrapping float in place. */
+:root[data-theme="silver"] .bio-star::after { display: none; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
