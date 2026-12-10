@@ -27,7 +27,9 @@
 }
 
 :root[data-theme="silver"] {
-  background: #b6b5b0 url("Silver.jpeg") center / cover no-repeat fixed;
+  background:
+    linear-gradient(rgb(245 245 245 / 38%), rgb(245 245 245 / 38%)) center / cover no-repeat fixed,
+    #b6b5b0 url("Silver.jpeg") center / cover no-repeat fixed;
 }
 
 :root[data-theme="silver"] body,
