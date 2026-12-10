@@ -109,7 +109,7 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
   position: absolute;
   inset: 0;
   background-color: var(--blush);
-  opacity: .30;
+  opacity: .62;
   -webkit-mask-image: url("#about-star-mask");
   mask-image: url("#about-star-mask");
   mask-mode: alpha;
@@ -131,19 +131,14 @@ h1 { margin-bottom: clamp(12px, 1.3vw, 18px); font-size: clamp(51px, 8.4vw, 129p
     height: calc(var(--star-size) * 1.03);
     aspect-ratio: auto;
     margin-right: 0;
-    shape-margin: 4px;
-    /* Only the left edge of the artwork affects the text column. */
+    shape-margin: 6px;
+    /* Percent coordinates follow the visible left edge of the mask. */
     shape-outside: polygon(
       100% 0%, 100% 100%,
-      calc(var(--star-size) * .19 + 12px) 100%,
-      calc(var(--star-size) * .22 + 12px) 92%,
-      calc(var(--star-size) * .26 + 12px) 81%,
-      calc(var(--star-size) * .31 + 12px) 69%,
-      calc(var(--star-size) * .17 + 12px) 53%,
-      calc(var(--star-size) * .077 + 12px) 40%,
-      calc(var(--star-size) * .053 + 12px) 35%,
-      calc(var(--star-size) * .062 + 12px) 31%,
-      100% 29%
+      47% 100%, 51% 93%, 56% 88%, 65% 79%, 70% 74%,
+      73% 69%, 71% 67%, 66% 64%, 55% 60%, 46% 55%,
+      37% 50%, 30% 45%, 22% 40%, 18% 38%, 17% 36%,
+      18% 33%, 20% 31%, 21% 29%, 100% 29%
     ) border-box;
   }
   .bio-star::after {
