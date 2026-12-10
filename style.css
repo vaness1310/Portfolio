@@ -81,7 +81,7 @@ h1 { margin-bottom: clamp(14px, 2.4vw, 34px); font-size: clamp(51px, 8.4vw, 129p
 .statement { max-width: 23ch; font-size: clamp(21px, 2.5vw, 37px); font-weight: 800; line-height: 1.04; letter-spacing: -.038em; text-transform: uppercase; }
 .intro { max-width: 58ch; margin-top: 19px; }
 .intro p + p { margin-top: 1em; }
-.section-title { color: var(--rose); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
+.section-title { color: var(--blush); font-size: clamp(37px, 5.5vw, 81px); font-weight: 800; line-height: .91; letter-spacing: -.055em; text-transform: uppercase; }
 .photo img { display: block; width: 100%; height: auto; }
 
 .work { align-items: start; padding-block: clamp(29px, 4.6vw, 65px) clamp(44px, 6vw, 90px); border-top: 1px solid var(--rule); }
