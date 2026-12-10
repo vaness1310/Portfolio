@@ -47,7 +47,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { min-height: 100vh; width: 100%; background-color: var(--theme-color); }
+html, body { min-height: 100vh; width: 100%; background-color: var(--theme-color); overscroll-behavior-y: none; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; isolation: isolate; color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
 

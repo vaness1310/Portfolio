@@ -10,6 +10,28 @@ themeToggle.addEventListener('click', () => {
   themeColor.content = getComputedStyle(root).getPropertyValue('--theme-color').trim();
 });
 
+// Prevent Safari's native pull gesture when it starts at a page edge.
+let scrollTouch;
+document.addEventListener('touchstart', event => {
+  scrollTouch = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+
+document.addEventListener('touchmove', event => {
+  if (!scrollTouch || event.touches.length !== 1 || window.visualViewport?.scale > 1) return;
+
+  const touch = event.touches[0];
+  const dx = touch.clientX - scrollTouch.clientX;
+  const dy = touch.clientY - scrollTouch.clientY;
+  if (touch.identifier !== scrollTouch.identifier || Math.abs(dy) <= Math.abs(dx)) return;
+
+  const page = document.scrollingElement;
+  const atTop = page.scrollTop <= 0;
+  const atBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 1;
+  if (event.cancelable && ((atTop && dy > 0) || (atBottom && dy < 0))) {
+    event.preventDefault();
+  }
+}, { passive: false });
+
 const lightbox = document.querySelector('.lightbox');
 const preview = lightbox.querySelector('img');
 const media = lightbox.querySelector('.lightbox-media');
