@@ -21,7 +21,10 @@
     #b6b5b0 url("Silver.jpeg?v=2") center center / cover no-repeat;
   --cream: #F5F2EB;
   --rose: #E89BAE;
-  --paper: var(--cream);
+  --theme-color: #EFECE6;
+  --page-surface:
+    linear-gradient(rgb(245 242 235 / 52%), rgb(245 242 235 / 52%)) center / cover no-repeat,
+    var(--theme-color) url("assets/beige-paper.jpg") center / cover no-repeat;
   --ink: #1A1A1A;
   --blush: var(--rose);
   --rule: #a7a29f;
@@ -30,10 +33,8 @@
 
 :root[data-theme="silver"] {
   --rule: #626665;
-  background: var(--silver-surface);
-  background-attachment: fixed;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: high-quality;
+  --theme-color: #C8C8C6;
+  --page-surface: var(--silver-surface);
 }
 
 :root[data-theme="silver"] .reva-frame {
@@ -46,15 +47,23 @@
 }
 
 * { box-sizing: border-box; }
-html, body { min-height: 100vh; width: 100%; }
-html {
-  background:
-    linear-gradient(rgb(245 242 235 / 52%), rgb(245 242 235 / 52%)) center / cover no-repeat fixed,
-    var(--paper) url("assets/beige-paper.jpg") center / cover no-repeat fixed;
-  scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+html, body { min-height: 100vh; width: 100%; background-color: var(--theme-color); }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; isolation: isolate; color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+
+/* Keep the texture visible past the viewport during rubber-band scrolling. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -120px;
+  z-index: -1;
+  background: var(--page-surface);
+  pointer-events: none;
 }
-body { margin: 0; color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+:root[data-theme="silver"] body::before {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
 a { color: inherit; text-underline-offset: .23em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 ::selection { color: var(--ink); background: var(--blush); }

@@ -1,4 +1,5 @@
 const themeToggle = document.querySelector('.theme-toggle');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
 themeToggle.hidden = false;
 themeToggle.addEventListener('click', () => {
@@ -6,6 +7,7 @@ themeToggle.addEventListener('click', () => {
   const isSilver = root.dataset.theme !== 'silver';
   root.dataset.theme = isSilver ? 'silver' : 'cream';
   themeToggle.textContent = isSilver ? 'Beige Mode' : 'Silver Mode';
+  themeColor.content = getComputedStyle(root).getPropertyValue('--theme-color').trim();
 });
 
 const lightbox = document.querySelector('.lightbox');
