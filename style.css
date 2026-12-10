@@ -95,9 +95,11 @@ nav { gap: 8px 18px; font-size: 13px; }
 nav a { text-decoration-color: transparent; }
 nav a:hover, .footer a[href^="mailto:"] { text-decoration-color: currentColor; }
 .footer a[href^="mailto:"] { overflow-wrap: anywhere; }
-.theme-toggle { min-width: 88px; padding: 4px 8px; border: 1px solid currentColor; border-radius: 999px; background: var(--silver-surface); color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.theme-toggle, .copy-email { padding: 4px 8px; border: 1px solid currentColor; border-radius: 999px; background: var(--silver-surface); color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
 :root[data-theme="silver"] .theme-toggle { background: var(--cream); }
-.theme-toggle:hover { filter: brightness(.97); }
+.theme-toggle { min-width: 88px; }
+.copy-email { min-width: 66px; background: transparent; }
+.theme-toggle:hover, .copy-email:hover { filter: brightness(.97); }
 
 .about, .work {
   display: grid;
@@ -197,6 +199,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .footer { border-top: 1px solid var(--ink); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-block: 21px; }
 .footer-row small { font-size: 13px; }
+.footer-email { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.copy-email { flex-shrink: 0; }
 .legal { display: none; max-width: 65ch; overflow-wrap: anywhere; padding-block: 0 28px; }
 .legal:target { display: block; }
 .legal h2 { margin-bottom: 7px; font-size: 21px; }

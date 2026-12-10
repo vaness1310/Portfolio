@@ -10,6 +10,27 @@ themeToggle.addEventListener('click', () => {
   themeColor.content = getComputedStyle(root).getPropertyValue('--theme-color').trim();
 });
 
+const copyEmail = document.querySelector('.copy-email');
+const emailLink = document.querySelector('.footer-email a');
+let copyFeedbackTimer;
+
+if (navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(emailLink.getAttribute('href').slice('mailto:'.length));
+      copyEmail.textContent = 'Copied!';
+    } catch {
+      copyEmail.textContent = 'Try again';
+    }
+
+    clearTimeout(copyFeedbackTimer);
+    copyFeedbackTimer = setTimeout(() => {
+      copyEmail.textContent = 'Copy';
+    }, 2000);
+  });
+}
+
 // Prevent Safari's native pull gesture when it starts at a page edge.
 let scrollTouch;
 document.addEventListener('touchstart', event => {
