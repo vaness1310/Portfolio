@@ -29,7 +29,7 @@
 :root[data-theme="silver"] {
   --rule: #626665;
   background:
-    linear-gradient(rgb(245 245 245 / 42%), rgb(245 245 245 / 42%)) center / cover no-repeat fixed,
+    linear-gradient(rgb(245 245 245 / 49%), rgb(245 245 245 / 49%)) center / cover no-repeat fixed,
     #b6b5b0 url("assets/silver-wallpaper.jpg") center / cover no-repeat fixed;
 }
 
